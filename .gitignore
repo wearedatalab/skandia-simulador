@@ -1,0 +1,7 @@
+# Solo se publica el sitio: entregables, configuración local y demás quedan fuera.
+/*
+!/index.html
+!/gracias/
+!/assets/
+!/.gitignore
+!/.nojekyll

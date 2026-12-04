@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Descubre tu perfil de inversionista · Skandia</title>
+<meta name="description" content="Responde 6 preguntas, descubre tu perfil de inversionista y recibe 3 portafolios de Skandia para ti, con una proyección de tu ahorro.">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simulador de perfil de inversionista · Prototipo de DataLab para Skandia">
+<meta property="og:description" content="Prototipo navegable: 6 preguntas, perfil de inversionista, 3 portafolios y una proyección del ahorro.">
+<meta property="og:url" content="https://wearedatalab.github.io/skandia-simulador/">
+<meta property="og:image" content="https://wearedatalab.github.io/skandia-simulador/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/img/marca.svg" type="image/svg+xml">
+<script>
+  /* Modo presentación (?demo=1): vista de celular + panel de datos. Sin él, sitio adaptable móvil/escritorio. */
+  document.documentElement.classList.add(/[?&]demo(=|&|$)/.test(location.search) ? "demo" : "sitio");
+</script>
+<link rel="preload" href="assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-persona-720.webp" imagesrcset="assets/img/hero-persona-720.webp 500w, assets/img/hero-persona-1100.webp 764w" imagesizes="(min-width: 1024px) 400px, 264px">
+<link rel="stylesheet" href="assets/app.css">
+<script src="assets/datos.js"></script>
+</head>
+<body data-pagina="simulador">
+<div class="escena">
+  <div class="app-envoltura">
+    <p class="columna-etiqueta">Lo que ve la persona en su celular</p>
+    <div class="app">
+      <header class="cab">
+        <div class="cab__fila">
+          <button type="button" class="cab__atras" id="btnAtras" aria-label="Volver" hidden><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <a class="cab__logo" href="./" aria-label="Skandia: volver al inicio del simulador"><img src="assets/img/logo.svg" alt="Skandia" width="112" height="20"></a>
+          <span class="cab__separador" id="cabSep" aria-hidden="true"></span>
+          <span class="cab__seccion" id="cabSeccion">Inversiones</span>
+          <span class="cab__paso" id="cabPaso" hidden></span>
+        </div>
+        <div class="progreso" id="progreso" hidden><div class="progreso__barra" id="progresoBarra"></div></div>
+      </header>
+
+      <main class="app__principal" id="principal">
+
+        <!-- Inicio -->
+        <section class="paso" id="pasoInicio" aria-labelledby="heroTitulo">
+          <div class="inicio__arriba">
+          <div class="hero">
+            <p class="kicker" id="heroKicker">Simulador de inversión</p>
+            <h1 class="hero__titulo" id="heroTitulo" tabindex="-1" data-foco>Descubre tu perfil de inversionista en <em>1 minuto</em></h1>
+            <p class="hero__bajada" id="heroBajada">Responde 6 preguntas y recibe 3 portafolios para ti y una proyección de tu ahorro.</p>
+            <script>
+              /* Message match: el titular cambia según el anuncio (?m= o utm_content) antes de pintar */
+              (function () {
+                var D = window.SK_DATOS, p = new URLSearchParams(location.search), k = p.get("m") || p.get("utm_content");
+                try { if (!k) { var o = JSON.parse(sessionStorage.getItem("skSimOrigen") || "null"); k = o && o.utm_content; } } catch (e) {}
+                if (!D || !k || !Object.prototype.hasOwnProperty.call(D.variantes, k)) return;
+                var v = D.variantes[k];
+                document.getElementById("heroKicker").textContent = v.kicker;
+                document.getElementById("heroTitulo").innerHTML = v.titulo;
+                document.getElementById("heroBajada").textContent = v.bajada;
+              })();
+            </script>
+            <div class="hero__cta">
+              <button type="button" class="btn btn--primario btn--bloque btn--grande" id="btnEmpezar">Descubrir mi perfil <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+              <ul class="hero__micro">
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7.2V12l3.2 2"/></svg>1 minuto</li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>Sin registrarte</li>
+                <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sin costo</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Vista previa de lo que la persona recibe al final (imagen generada con fal.ai, recortada sobre la forma de marca) -->
+          <div class="vp" aria-hidden="true">
+            <div class="vp__forma"></div>
+            <img class="vp__persona" src="assets/img/hero-persona-720.webp" srcset="assets/img/hero-persona-720.webp 500w, assets/img/hero-persona-1100.webp 764w" sizes="(min-width: 1024px) 400px, 264px" width="500" height="720" alt="" fetchpriority="high">
+            <div class="vp__tarjeta vp__tarjeta--perfil">
+              <div class="vp__fila"><span class="vp__mini">Tu perfil</span><span class="tag tag--observador">Observador</span></div>
+              <svg class="vp__medidor" viewBox="0 0 300 168">
+                <path d="M32.04 146.91A118 118 0 0 1 88.35 49.39" stroke="#a1dd70" stroke-width="24" fill="none" opacity=".35"/>
+                <path d="M93.69 46.3A118 118 0 0 1 206.31 46.3" stroke="#00c83c" stroke-width="24" fill="none"/>
+                <path d="M211.65 49.39A118 118 0 0 1 267.96 146.91" stroke="#f29f05" stroke-width="24" fill="none" opacity=".35"/>
+                <path d="M150 150 L146 148 L150 52 L154 148 Z" fill="#363636" transform="rotate(10 150 150)"/>
+                <circle cx="150" cy="150" r="13" fill="#363636"/><circle cx="150" cy="150" r="4.5" fill="#fff"/>
+              </svg>
+            </div>
+            <div class="vp__tarjeta vp__tarjeta--proy">
+              <span class="vp__mini">En 5 años, entre</span>
+              <strong class="vp__cifra">$18,1 y $24,5 millones</strong>
+              <svg viewBox="0 0 300 54" preserveAspectRatio="none">
+                <path d="M0 46 C90 42 180 30 300 4 L300 26 C180 42 90 48 0 49 Z" fill="rgba(0,200,60,.2)"/>
+                <path d="M0 47.5 C90 45 180 37 300 15" fill="none" stroke="#00a030" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="vp__nota">Ejemplo: $5 millones + $200.000 al mes</span>
+            </div>
+            <div class="vp__tarjeta vp__tarjeta--portas">
+              <span class="vp__mini">3 portafolios para ti</span>
+              <ul class="vp__lista">
+                <li>Strategist Moderado <span>3 a 5 años</span></li>
+                <li>Bonos Colombia Plus <span>3 a 5 años</span></li>
+                <li>Comprar para Arrendar <span>+5 años</span></li>
+              </ul>
+            </div>
+          </div>
+          </div>
+
+          <div class="inicio__info">
+          <section class="seccion" aria-labelledby="tituloComo">
+            <h2 class="seccion__titulo" id="tituloComo">Así funciona</h2>
+            <ol class="pasos-lista">
+              <li><div><strong>Responde 6 preguntas</strong><span>Tu meta, tu plazo y cómo te sientes con los altibajos del mercado.</span></div></li>
+              <li><div><strong>Conoce tu perfil</strong><span>Prudente, Observador o Arriesgado, con 3 portafolios de Skandia para ti.</span></div></li>
+              <li><div><strong>Simula y elige cómo seguir</strong><span>Proyecta tu ahorro y decide: un experto, la app o WhatsApp.</span></div></li>
+            </ol>
+          </section>
+
+          <section class="seccion" aria-labelledby="tituloRespaldo">
+            <h2 class="seccion__titulo" id="tituloRespaldo">Invierte con respaldo</h2>
+            <ul class="confianza">
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.1-7.5 9.4-4.4-1.3-7.5-5-7.5-9.4V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Vigilados por la Superintendencia Financiera de Colombia</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17.5l5.5-5.5 4 4 7.5-7.5"/><path d="M15 8.5h5.5V14"/></svg>26 portafolios, en Colombia y en el mundo</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.6 4.3-5.5 7.5-5.5s6.1 1.9 7.5 5.5"/></svg>Expertos financieros que te acompañan</li>
+              <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.8 18.3h2.4"/></svg>Invierte en línea desde $10.000</li>
+            </ul>
+          </section>
+          </div>
+
+          <button type="button" class="btn btn--primario btn--bloque btn--grande inicio__cierre" data-empezar>Empezar ahora <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </section>
+
+        <!-- Pregunta (se pinta desde datos.js) -->
+        <section class="paso" id="pasoPregunta" hidden aria-labelledby="preguntaTitulo">
+          <div class="pregunta__intro">
+            <p class="pregunta__num" id="preguntaNum"></p>
+            <h1 class="pregunta__titulo" id="preguntaTitulo" tabindex="-1" data-foco></h1>
+            <p class="pregunta__ayuda" id="preguntaAyuda"></p>
+            <div class="pregunta__visual" id="preguntaVisual"></div>
+            <ol class="pasos-preg" id="pasosPreg" aria-label="Tu avance"></ol>
+          </div>
+          <div class="opciones" id="opciones" role="group" aria-labelledby="preguntaTitulo"></div>
+        </section>
+
+        <!-- Calculando -->
+        <section class="paso paso--calculando" id="pasoCalculando" hidden>
+          <div class="calc">
+            <svg class="calc__marca" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+              <path class="tri" d="M8 6.5H25.5V24Z" fill="#00C83C" stroke="#00C83C" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle class="pto" cx="11.2" cy="20.6" r="3.6" fill="#00C83C"/>
+            </svg>
+            <p role="status">Armando tu perfil y tus portafolios…</p>
+          </div>
+        </section>
+
+        <!-- Resultado (se pinta en app.js) -->
+        <section class="paso paso--resultado" id="pasoResultado" hidden aria-label="Tu resultado"></section>
+
+        <!-- Agenda con un experto: formulario corto que llega calificado -->
+        <section class="paso" id="pasoAgenda" hidden aria-labelledby="agendaTitulo">
+          <div class="agenda__grid">
+          <div class="agenda__intro">
+            <p class="kicker">Asesoría sin costo</p>
+            <h1 class="agenda__titulo" id="agendaTitulo" tabindex="-1" data-foco>Agenda con un experto financiero</h1>
+            <p class="agenda__bajada">Te contactamos en el horario que elijas. Tu perfil ya va listo: no tendrás que repetir tus respuestas.</p>
+            <div class="experto">
+              <img class="experto__foto" src="assets/img/asesor-avatar.webp" width="200" height="200" alt="" loading="lazy" decoding="async">
+              <p class="experto__texto"><strong>Un experto de Skandia te acompaña</strong><span>Revisa tu perfil antes de contactarte y resuelve tus dudas, sin compromiso.</span></p>
+              <!-- En escritorio el avatar cede su lugar al retrato completo (fal.ai) sobre la forma de marca -->
+              <img class="experto__grande" src="assets/img/asesor-480.webp" srcset="assets/img/asesor-480.webp 383w, assets/img/asesor-900.webp 719w" sizes="230px" width="383" height="480" alt="" loading="lazy" decoding="async">
+            </div>
+            <div class="contexto">
+              <p class="contexto__titulo"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El experto recibe tu resumen</p>
+              <div class="contexto__chips" id="contextoChips"></div>
+            </div>
+          </div>
+
+          <form class="form" id="formAgenda" novalidate>
+            <div class="campo--doble">
+              <div class="campo">
+                <label for="fNombre">Nombre</label>
+                <input id="fNombre" name="nombre" autocomplete="given-name" autocapitalize="words" required aria-describedby="eNombre">
+                <p class="error" id="eNombre">Escribe tu nombre.</p>
+              </div>
+              <div class="campo">
+                <label for="fApellidos">Apellidos</label>
+                <input id="fApellidos" name="apellidos" autocomplete="family-name" autocapitalize="words" required aria-describedby="eApellidos">
+                <p class="error" id="eApellidos">Escribe tus apellidos.</p>
+              </div>
+            </div>
+            <div class="campo">
+              <label for="fCelular">Celular</label>
+              <div class="tel"><span aria-hidden="true">+57</span><input id="fCelular" name="celular" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="300 123 4567" required aria-describedby="eCelular"></div>
+              <p class="error" id="eCelular">Escribe un celular de 10 dígitos que empiece por 3.</p>
+            </div>
+            <div class="campo">
+              <label for="fCorreo">Correo</label>
+              <input id="fCorreo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tu@correo.com" required aria-describedby="eCorreo">
+              <p class="error" id="eCorreo">Revisa tu correo: parece incompleto.</p>
+            </div>
+            <fieldset class="grupo">
+              <legend>¿Cómo prefieres que te contactemos?</legend>
+              <div class="segmentos" style="--n:2">
+                <label><input type="radio" name="canal" value="WhatsApp" checked><span><svg class="ico ico--lleno" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z"/></svg>WhatsApp</span></label>
+                <label><input type="radio" name="canal" value="Llamada"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 3.5h3l2 5-2.5 1.6a11.5 11.5 0 0 0 6 6l1.5-2.6 5 2v3a2 2 0 0 1-2.1 2A16.5 16.5 0 0 1 3.5 5.6a2 2 0 0 1 2-2.1z"/></svg>Llamada</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="grupo">
+              <legend>¿En qué horario?</legend>
+              <div class="segmentos" style="--n:3">
+                <label><input type="radio" name="horario" value="8 a 12 m." checked><span>8 a 12 m.</span></label>
+                <label><input type="radio" name="horario" value="12 a 3 p. m."><span>12 a 3 p. m.</span></label>
+                <label><input type="radio" name="horario" value="3 a 6 p. m."><span>3 a 6 p. m.</span></label>
+              </div>
+            </fieldset>
+            <label class="autoriza">
+              <input type="checkbox" name="autorizacion" required>
+              <span>Autorizo a Skandia a tratar mis datos personales para contactarme sobre esta asesoría, según su <a href="https://www.skandia.co/proteccion-de-datos" target="_blank" rel="noopener">política de protección de datos</a> (Ley 1581 de 2012).</span>
+            </label>
+            <button type="submit" class="btn btn--primario btn--bloque btn--grande">Agendar mi asesoría</button>
+            <p class="form__proto"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.8h.01"/></svg><span>Prototipo de demostración: los datos no se envían a ningún sistema.</span></p>
+          </form>
+          </div>
+        </section>
+      </main>
+
+      <!-- Barra fija con la acción sugerida (solo en el resultado) -->
+      <div class="barra" id="barra" hidden>
+        <button type="button" class="btn btn--primario" id="barraPrincipal" data-ruta="asesor">Agenda con un experto</button>
+        <button type="button" class="btn-wa" id="barraWa" aria-label="Escríbenos por WhatsApp"><svg class="ico ico--lleno" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.34M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9a11.82 11.82 0 0 0-3.48-8.41z"/></svg></button>
+      </div>
+
+      <footer class="pie" id="pie">
+        <div class="pie__contenido">
+          <div class="pie__marca">
+            <img src="assets/img/logo-blanco.svg" alt="Skandia" width="104" height="19">
+            <p class="pie__vigilado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.1-7.5 9.4-4.4-1.3-7.5-5-7.5-9.4V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Vigilado Superintendencia Financiera de Colombia</p>
+          </div>
+          <div class="pie__textos">
+            <p>Skandia AFP - ACCAI S.A. · Skandia Fiduciaria S.A. · Skandia Seguros de Vida S.A.</p>
+            <p>Las inversiones pueden perder valor. Las rentabilidades pasadas no garantizan las futuras.</p>
+            <p class="pie__proto">Prototipo de DataLab para la propuesta de pauta digital de Skandia Colombia. No es un sitio oficial de Skandia.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Panel de medición: solo con ?demo=1 -->
+  <div class="panel-envoltura">
+    <p class="columna-etiqueta">Lo que recibe Skandia, en tiempo real</p>
+    <aside class="panel" id="panel" aria-label="Panel de medición del prototipo">
+      <div class="panel__cab">
+        <p class="panel__kicker">Modo presentación</p>
+        <h2 class="panel__titulo">Lo que recibe Skandia</h2>
+        <p>Cada paso llega a Google Analytics 4 por Tag Manager, y el lead entra al CRM con perfil, respuestas y origen de la campaña.</p>
+        <button type="button" class="panel__cerrar" id="panelCerrar" aria-label="Cerrar panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="panel__tabs" role="tablist">
+        <button type="button" role="tab" data-tab="eventos" aria-selected="true">Eventos<span class="n" id="panelN">0</span></button>
+        <button type="button" role="tab" data-tab="lead" aria-selected="false">Lead para el CRM</button>
+        <button type="button" role="tab" data-tab="variantes" aria-selected="false">Por anuncio</button>
+      </div>
+      <div class="panel__cuerpo">
+        <div data-tab-panel="eventos"><ul class="panel__eventos" id="panelEventos"></ul></div>
+        <div data-tab-panel="lead" hidden><span class="panel__estado" id="panelEstado">Lead en construcción</span><pre id="panelLead"></pre></div>
+        <div data-tab-panel="variantes" hidden>
+          <p class="panel__nota">Cada anuncio abre el simulador con un titular a su medida y deja su origen en el lead. Prueba uno:</p>
+          <ul class="variantes" id="panelVariantes"></ul>
+        </div>
+      </div>
+      <div class="panel__pie">
+        <button type="button" id="panelReiniciar">Reiniciar la demo</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<button type="button" class="abre-panel" id="abrePanel">Lo que recibe Skandia <b id="abrePanelN">0</b></button>
+
+<!-- Hoja: WhatsApp con el mensaje y el código listos -->
+<dialog class="hoja" id="hojaWhatsapp" aria-labelledby="waTitulo">
+  <div class="hoja__cuerpo">
+    <div class="hoja__asa" aria-hidden="true"></div>
+    <div class="hoja__cab">
+      <h2 class="hoja__titulo" id="waTitulo">Escríbenos por WhatsApp</h2>
+      <button type="button" class="hoja__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p>Abrimos el chat oficial de Skandia con este mensaje listo. Solo tienes que enviarlo.</p>
+    <div class="burbuja" id="waMensaje"></div>
+    <button type="button" class="btn btn--primario btn--bloque" id="waContinuar">Abrir WhatsApp</button>
+  </div>
+</dialog>
+
+<!-- Hoja: invertir en línea desde la app -->
+<dialog class="hoja" id="hojaEnLinea" aria-labelledby="elTitulo">
+  <div class="hoja__cuerpo">
+    <div class="hoja__asa" aria-hidden="true"></div>
+    <div class="hoja__cab">
+      <h2 class="hoja__titulo" id="elTitulo">Invierte en línea, a tu ritmo</h2>
+      <button type="button" class="hoja__cerrar" data-cerrar aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <p>Desde la app de Skandia eliges tus portafolios y sigues tu plan.</p>
+    <ol class="hoja__pasos">
+      <li>Descarga la app y crea tu cuenta.</li>
+      <li>Busca los portafolios de tu perfil.</li>
+      <li>Invierte desde $10.000 y sigue tu plan.</li>
+    </ol>
+    <div class="tiendas">
+      <a class="tienda" href="https://apps.apple.com/co/app/skandia-colombia-app/id1022989235" target="_blank" rel="noopener" data-tienda="ios">App Store</a>
+      <a class="tienda" href="https://play.google.com/store/apps/details?id=com.oldmutual.mobileapp" target="_blank" rel="noopener" data-tienda="android">Google Play</a>
+    </div>
+    <button type="button" class="btn btn--secundario btn--bloque" id="enLineaAsesor">Prefiero hablar con un experto</button>
+  </div>
+</dialog>
+
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

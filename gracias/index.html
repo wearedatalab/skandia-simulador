@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Asesoría agendada · Skandia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="../assets/img/marca.svg" type="image/svg+xml">
+<script>
+  document.documentElement.classList.add(/[?&]demo(=|&|$)/.test(location.search) ? "demo" : "sitio");
+</script>
+<link rel="preload" href="../assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/app.css">
+<script src="../assets/datos.js"></script>
+</head>
+<body data-pagina="gracias">
+<div class="escena">
+  <div class="app-envoltura">
+    <p class="columna-etiqueta">Lo que ve la persona en su celular</p>
+    <div class="app">
+      <header class="cab">
+        <div class="cab__fila">
+          <a class="cab__logo" href="../" aria-label="Skandia: volver al simulador"><img src="../assets/img/logo.svg" alt="Skandia" width="112" height="20"></a>
+          <span class="cab__separador" aria-hidden="true"></span>
+          <span class="cab__seccion">Inversiones</span>
+        </div>
+      </header>
+
+      <main class="app__principal" id="principal">
+        <section class="paso gracias" aria-labelledby="graciasTitulo">
+          <div class="gracias__ok" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <h1 class="gracias__titulo" id="graciasTitulo" tabindex="-1">¡Gracias! Recibimos tu solicitud</h1>
+          <p class="gracias__bajada" id="graciasBajada">Un experto financiero de Skandia te contactará en el horario que elegiste.</p>
+
+          <div id="graciasDetalle" hidden>
+            <div class="cita">
+              <div class="cita__icono" id="citaIcono"></div>
+              <div><strong id="citaCanal"></strong><span id="citaNumero"></span></div>
+            </div>
+
+            <div class="experto experto--gracias">
+              <img class="experto__foto" src="../assets/img/asesor-avatar.webp" width="200" height="200" alt="" decoding="async">
+              <p class="experto__texto"><strong>Tu experto ya tiene tu perfil</strong><span>Llega a la conversación con tus respuestas, tus portafolios y tu simulación.</span></p>
+            </div>
+
+            <h2 class="gracias__sub">¿Qué sigue?</h2>
+            <ol class="linea-tiempo">
+              <li><b>1</b><div><strong>Recibimos tu solicitud</strong><span>Con tu código, tu perfil y tus respuestas.</span></div></li>
+              <li><b>2</b><div><strong>Un experto prepara tu conversación</strong><span id="pasoDos">Tu perfil, tus 3 portafolios y tu proyección.</span></div></li>
+              <li><b>3</b><div><strong>Te contactamos en tu horario</strong><span>Resolvemos tus dudas y, si quieres, te vinculas en línea.</span></div></li>
+            </ol>
+
+            <div class="resumen" id="resumen"></div>
+
+            <h2 class="gracias__sub">Mientras tanto, lee</h2>
+            <ul class="lecturas" id="lecturas"></ul>
+          </div>
+
+          <a class="btn btn--secundario btn--bloque gracias__volver" href="../">Volver al simulador</a>
+        </section>
+      </main>
+
+      <footer class="pie">
+        <div class="pie__contenido">
+          <div class="pie__marca">
+            <img src="../assets/img/logo-blanco.svg" alt="Skandia" width="104" height="19">
+            <p class="pie__vigilado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.1-7.5 9.4-4.4-1.3-7.5-5-7.5-9.4V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg>Vigilado Superintendencia Financiera de Colombia</p>
+          </div>
+          <div class="pie__textos">
+            <p>Skandia AFP - ACCAI S.A. · Skandia Fiduciaria S.A. · Skandia Seguros de Vida S.A.</p>
+            <p class="pie__proto">Prototipo de DataLab para la propuesta de pauta digital de Skandia Colombia. No es un sitio oficial de Skandia.</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Panel de medición: solo con ?demo=1 -->
+  <div class="panel-envoltura">
+    <p class="columna-etiqueta">Lo que recibe Skandia, en tiempo real</p>
+    <aside class="panel" id="panel" aria-label="Panel de medición del prototipo">
+      <div class="panel__cab">
+        <p class="panel__kicker">Modo presentación</p>
+        <h2 class="panel__titulo">Lo que recibe Skandia</h2>
+        <p>La conversión (generate_lead) se cuenta en esta página y el lead llega al CRM listo para el experto.</p>
+        <button type="button" class="panel__cerrar" id="panelCerrar" aria-label="Cerrar panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="panel__tabs" role="tablist">
+        <button type="button" role="tab" data-tab="eventos" aria-selected="false">Eventos<span class="n" id="panelN">0</span></button>
+        <button type="button" role="tab" data-tab="lead" aria-selected="true">Lead para el CRM</button>
+        <button type="button" role="tab" data-tab="variantes" aria-selected="false">Por anuncio</button>
+      </div>
+      <div class="panel__cuerpo">
+        <div data-tab-panel="eventos" hidden><ul class="panel__eventos" id="panelEventos"></ul></div>
+        <div data-tab-panel="lead"><span class="panel__estado" id="panelEstado">Sin lead todavía</span><pre id="panelLead"></pre></div>
+        <div data-tab-panel="variantes" hidden>
+          <p class="panel__nota">Cada anuncio abre el simulador con un titular a su medida y deja su origen en el lead. Prueba uno:</p>
+          <ul class="variantes" id="panelVariantes"></ul>
+        </div>
+      </div>
+      <div class="panel__pie">
+        <button type="button" id="panelReiniciar">Reiniciar la demo</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<button type="button" class="abre-panel" id="abrePanel">Lo que recibe Skandia <b id="abrePanelN">0</b></button>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
