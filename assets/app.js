@@ -1,13 +1,12 @@
 /* Simulador de perfil inversionista · Prototipo DataLab para Skandia (dic-2026)
    Sin dependencias. Mide cada paso en window.dataLayer (listo para Google Tag Manager)
    y arma el lead con perfil, respuestas, simulación y origen de la campaña.
-   Modo presentación: añade ?demo=1 a la URL para ver el panel «Lo que recibe Skandia». */
+   Una sola URL: el diseño se adapta solo al celular, la tableta o el computador. */
 (function () {
   "use strict";
 
   var D = window.SK_DATOS;
   var params = new URLSearchParams(location.search);
-  var DEMO = params.has("demo");
   var PAGINA = document.body.getAttribute("data-pagina") || "simulador";
   var sinMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -96,114 +95,11 @@
 
   /* ---------------- Medición ---------------- */
   window.dataLayer = window.dataLayer || [];
-  var registro = store.get("skSimEventos", []);
   function medir(evento, datos) {
     datos = datos || {};
     var e = { event: evento };
     Object.keys(datos).forEach(function (k) { e[k] = datos[k]; });
     window.dataLayer.push(e);
-    var fila = { t: new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false }), evento: evento, datos: datos };
-    registro.push(fila);
-    if (registro.length > 60) registro.shift();
-    store.set("skSimEventos", registro);
-    Panel.evento(fila);
-  }
-
-  /* ---------------- Panel de medición (modo presentación) ---------------- */
-  var Panel = {
-    listo: false,
-    init: function () {
-      if (!DEMO) return;
-      document.body.classList.add("demo");
-      var p = $("#panel");
-      if (!p) return;
-      this.el = p;
-      this.lista = $("#panelEventos", p);
-      this.n = $("#panelN", p);
-      this.nFlot = $("#abrePanelN");
-      this.leadEl = $("#panelLead", p);
-      this.estado = $("#panelEstado", p);
-      this.listo = true;
-      var self = this;
-      $$(".panel__tabs button", p).forEach(function (b) {
-        b.addEventListener("click", function () { self.tab(b.getAttribute("data-tab")); });
-      });
-      var abre = $("#abrePanel");
-      if (abre) abre.addEventListener("click", function () { p.classList.add("abierto"); });
-      var cierra = $("#panelCerrar", p);
-      if (cierra) cierra.addEventListener("click", function () { p.classList.remove("abierto"); });
-      var reinicia = $("#panelReiniciar", p);
-      if (reinicia) reinicia.addEventListener("click", reiniciarDemo);
-      this.variantes();
-      registro.forEach(function (f) { self.evento(f, true); });
-      if (this.lista && !registro.length) this.lista.innerHTML = '<li class="panel__vacio">Aún no hay eventos.</li>';
-    },
-    tab: function (nombre) {
-      $$(".panel__tabs button", this.el).forEach(function (b) { b.setAttribute("aria-selected", String(b.getAttribute("data-tab") === nombre)); });
-      $$("[data-tab-panel]", this.el).forEach(function (c) { c.hidden = c.getAttribute("data-tab-panel") !== nombre; });
-    },
-    evento: function (f, inicial) {
-      if (!this.listo) return;
-      var vacio = $(".panel__vacio", this.lista);
-      if (vacio) vacio.remove();
-      var datos = Object.keys(f.datos || {}).map(function (k) {
-        var v = f.datos[k];
-        if (Array.isArray(v)) v = v.join(", ");
-        return "<span>" + esc(k) + ":</span> " + esc(v);
-      }).join("<br>");
-      var li = document.createElement("li");
-      if (inicial) li.style.animation = "none";
-      li.innerHTML = '<div class="ev__cab"><span class="ev__nombre">' + esc(f.evento) + '</span><span class="ev__hora">' + esc(f.t) + "</span></div>" + (datos ? '<div class="ev__datos">' + datos + "</div>" : "");
-      this.lista.insertBefore(li, this.lista.firstChild);
-      var total = this.lista.children.length;
-      if (this.n) this.n.textContent = total;
-      if (this.nFlot) this.nFlot.textContent = total;
-    },
-    lead: function (obj, enviado) {
-      if (!this.listo || !this.leadEl) return;
-      this.estado.textContent = enviado ? "Lead enviado al CRM" : "Lead en construcción";
-      this.estado.classList.toggle("enviado", !!enviado);
-      this.leadEl.innerHTML = jsonColor(obj);
-    },
-    variantes: function () {
-      var ul = $("#panelVariantes", this.el);
-      if (!ul) return;
-      var UTM = {
-        base: "utm_source=google&utm_medium=cpc&utm_campaign=aon_search_generico&utm_term=como%20invertir&gclid=demo-gclid-001",
-        enero: "utm_source=google&utm_medium=cpc&utm_campaign=tactico_enero&utm_content=enero&gclid=demo-gclid-002",
-        retiro: "utm_source=google&utm_medium=cpc&utm_campaign=aon_search_pension_voluntaria&utm_content=retiro&gclid=demo-gclid-003",
-        prima: "utm_source=facebook&utm_medium=paid_social&utm_campaign=tactico_prima&utm_content=prima&fbclid=demo-fbclid-004",
-        cdt: "utm_source=facebook&utm_medium=paid_social&utm_campaign=aon_meta_ahorradores_cdt&utm_content=cdt&fbclid=demo-fbclid-005",
-        experto: "utm_source=google&utm_medium=cpc&utm_campaign=aon_search_asesoria&utm_content=experto&gclid=demo-gclid-006",
-        enlinea: "utm_source=youtube&utm_medium=video&utm_campaign=aon_demandgen_autogestion&utm_content=enlinea"
-      };
-      ul.innerHTML = Object.keys(D.variantes).map(function (k) {
-        var v = D.variantes[k];
-        var href = location.pathname + "?demo=1&m=" + k + "&" + UTM[k];
-        var titulo = v.titulo.replace(/<[^>]+>/g, "");
-        return '<li><a href="' + esc(href) + '" data-variante="' + k + '"' + (k === VARIANTE ? ' aria-current="true"' : "") + "><code>" + esc(v.anuncio) + "</code><strong>" + esc(titulo) + "</strong></a></li>";
-      }).join("");
-      $$("a", ul).forEach(function (a) {
-        a.addEventListener("click", function () { limpiarSesion(); });
-      });
-    }
-  };
-
-  function jsonColor(obj) {
-    var txt = JSON.stringify(obj, null, 2);
-    return esc(txt)
-      .replace(/(&quot;[^&]*?&quot;)(\s*:)/g, '<span class="k">$1</span>$2')
-      .replace(/(:\s*)(&quot;.*?&quot;)/g, '$1<span class="s">$2</span>')
-      .replace(/(:\s*)(-?\d+(?:\.\d+)?|true|false|null)/g, '$1<span class="n">$2</span>');
-  }
-
-  function limpiarSesion() {
-    ["skSimEstado", "skSimOrigen", "skSimEventos", "skSimLead"].forEach(store.del);
-  }
-  function reiniciarDemo() {
-    limpiarSesion();
-    var destino = PAGINA === "gracias" ? "../" : location.pathname;
-    location.href = destino + location.search;
   }
 
   /* ---------------- Aviso breve ---------------- */
@@ -435,7 +331,6 @@
     guardar();
     $$(".opcion", $("#opciones")).forEach(function (b) { b.setAttribute("aria-pressed", String(b === boton)); });
     medir("sim_respuesta", { paso: i + 1, pregunta: p.id, respuesta: o.t });
-    Panel.lead(construirLead(null), false);
     despues(260, function () {
       if (est.editando && completas()) { est.editando = false; guardar(); calcularYMostrar(true); return; }
       if (i < PREG.length - 1) ir("p" + (i + 2));
@@ -627,7 +522,6 @@
     despues(120, function () { aguja.style.transform = "rotate(" + aguja.getAttribute("data-giro") + "deg)"; });
 
     iniciarSimulacion(perf.clave);
-    Panel.lead(construirLead(null), false);
   }
 
   function alternarInteres(id, boton) {
@@ -638,7 +532,6 @@
     $("span", boton).textContent = agregar ? "Te interesa" : "Me interesa";
     boton.closest(".porta").classList.toggle("interesa", agregar);
     medir("sim_portafolio_interes", { portafolio: D.portafolios[id].nombre, accion: agregar ? "agregar" : "quitar" });
-    Panel.lead(construirLead(null), false);
   }
 
   /* ---- Simulación: monto (escala logarítmica), aporte y plazo ---- */
@@ -666,7 +559,7 @@
       guardar();
       calcular(perfil, origen === "anios");
       clearTimeout(simTimer);
-      simTimer = setTimeout(function () { medir("sim_proyeccion", { monto_inicial: s.monto, aporte_mensual: s.aporte, anios: s.anios }); Panel.lead(construirLead(null), false); }, 900);
+      simTimer = setTimeout(function () { medir("sim_proyeccion", { monto_inicial: s.monto, aporte_mensual: s.aporte, anios: s.anios }); }, 900);
     }
     rM.addEventListener("input", function () { s.monto = posAMonto(+rM.value); tM.value = pesos(s.monto); relleno(rM); cambio("monto"); });
     rA.addEventListener("input", function () { s.aporte = +rA.value; tA.value = pesos(s.aporte); relleno(rA); cambio("aporte"); });
@@ -866,17 +759,15 @@
       var lead = construirLead(contacto);
       medir("generate_lead", { lead_id: lead.lead_id, perfil: lead.perfil.resultado, monto_rango: lead.respuestas.monto, canal: canal, horario: horario, prioridad: lead.prioridad_comercial, variante: VARIANTE, portafolios_de_interes: lead.portafolios_de_interes.length });
       store.set("skSimLead", lead);
-      Panel.lead(lead, true);
       var boton = $("button[type=submit]", form);
       boton.disabled = true;
       boton.textContent = "Agendando…";
-      despues(DEMO ? 900 : 500, function () { location.href = "gracias/" + (DEMO ? "?demo=1" : ""); });
+      despues(500, function () { location.href = "gracias/"; });
     });
   }
 
   /* ---------------- Inicio del simulador ---------------- */
   function initSimulador() {
-    Panel.init();
     medir("sim_vista", { variante: VARIANTE, anuncio: D.variantes[VARIANTE].anuncio, origen: ORIGEN.utm_source ? ORIGEN.utm_source + " / " + (ORIGEN.utm_medium || "") : "(directo)" });
 
     function empezar() {
@@ -917,17 +808,14 @@
     history.replaceState({ paso: inicial }, "");
     pasoActual = inicial;
     mostrar(inicial);
-    Panel.lead(construirLead(null), false);
   }
 
   /* ================================================================
      Página de gracias
      ================================================================ */
   function initGracias() {
-    Panel.init();
     var lead = store.get("skSimLead", null);
     medir("sim_gracias_vista", lead ? { lead_id: lead.lead_id, perfil: lead.perfil.resultado, prioridad: lead.prioridad_comercial } : {});
-    if (lead) Panel.lead(lead, true);
     var cont = $("#graciasDetalle");
     if (!lead || !lead.contacto || typeof lead.contacto !== "object") {
       $("#graciasTitulo").textContent = "¡Gracias! Recibimos tu solicitud";

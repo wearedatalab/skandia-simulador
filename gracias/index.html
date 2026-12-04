@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-CO">
+<html lang="es-CO" class="sitio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,17 +7,13 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/img/marca.svg" type="image/svg+xml">
-<script>
-  document.documentElement.classList.add(/[?&]demo(=|&|$)/.test(location.search) ? "demo" : "sitio");
-</script>
 <link rel="preload" href="../assets/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/app.css">
+<link rel="stylesheet" href="../assets/app.css?v=2">
 <script src="../assets/datos.js"></script>
 </head>
 <body data-pagina="gracias">
 <div class="escena">
   <div class="app-envoltura">
-    <p class="columna-etiqueta">Lo que ve la persona en su celular</p>
     <div class="app">
       <header class="cab">
         <div class="cab__fila">
@@ -75,39 +71,8 @@
       </footer>
     </div>
   </div>
-
-  <!-- Panel de medición: solo con ?demo=1 -->
-  <div class="panel-envoltura">
-    <p class="columna-etiqueta">Lo que recibe Skandia, en tiempo real</p>
-    <aside class="panel" id="panel" aria-label="Panel de medición del prototipo">
-      <div class="panel__cab">
-        <p class="panel__kicker">Modo presentación</p>
-        <h2 class="panel__titulo">Lo que recibe Skandia</h2>
-        <p>La conversión (generate_lead) se cuenta en esta página y el lead llega al CRM listo para el experto.</p>
-        <button type="button" class="panel__cerrar" id="panelCerrar" aria-label="Cerrar panel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <div class="panel__tabs" role="tablist">
-        <button type="button" role="tab" data-tab="eventos" aria-selected="false">Eventos<span class="n" id="panelN">0</span></button>
-        <button type="button" role="tab" data-tab="lead" aria-selected="true">Lead para el CRM</button>
-        <button type="button" role="tab" data-tab="variantes" aria-selected="false">Por anuncio</button>
-      </div>
-      <div class="panel__cuerpo">
-        <div data-tab-panel="eventos" hidden><ul class="panel__eventos" id="panelEventos"></ul></div>
-        <div data-tab-panel="lead"><span class="panel__estado" id="panelEstado">Sin lead todavía</span><pre id="panelLead"></pre></div>
-        <div data-tab-panel="variantes" hidden>
-          <p class="panel__nota">Cada anuncio abre el simulador con un titular a su medida y deja su origen en el lead. Prueba uno:</p>
-          <ul class="variantes" id="panelVariantes"></ul>
-        </div>
-      </div>
-      <div class="panel__pie">
-        <button type="button" id="panelReiniciar">Reiniciar la demo</button>
-      </div>
-    </aside>
-  </div>
 </div>
 
-<button type="button" class="abre-panel" id="abrePanel">Lo que recibe Skandia <b id="abrePanelN">0</b></button>
-
-<script src="../assets/app.js"></script>
+<script src="../assets/app.js?v=2"></script>
 </body>
 </html>
